@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Byte's Diner - Home{% endblock %}
+
+{% block content %}
+<!--
+    Welcome to the source code, fellow hacker!
+    The best bugs are the ones you don't fix.
+    - Bobby Tables, Founder
+-->
+
+<!-- Hero Section with Neon Sign -->
+<section class="hero">
+    <div class="neon-sign">
+        <h1 class="neon-title">
+            <span class="flicker-slow">B</span>YTE'S
+            <span class="flicker-fast">D</span>INER
+        </h1>
+        <p class="neon-subtitle">Est. 1987 | "Where every byte counts"</p>
+    </div>
+    <div class="hero-tagline">
+        <p class="typewriter">Welcome to the most <span class="highlight">exploitable</span> diner in cyberspace!</p>
+    </div>
+    <div class="hero-cta">
+        <a href="{{ url_for('order') }}" class="btn btn-primary pulse">Order Now</a>
+        <a href="{{ url_for('status') }}" class="btn btn-secondary">Check Kitchen</a>
+    </div>
+</section>
+
+<!-- Menu Section -->
+<section class="menu-section">
+    <div class="section-header">
+        <h2 class="section-title glitch" data-text="// MENU.exe">// MENU.exe</h2>
+        <p class="section-subtitle">Our signature dishes, guaranteed to crash your hunger</p>
+    </div>
+
+    <div class="menu-grid">
+        {% for item in menu_items %}
+        <div class="menu-card" data-aos="fade-up">
+            <div class="menu-emoji">{{ item.emoji }}</div>
+            <h3 class="menu-name">{{ item.name }}</h3>
+            <p class="menu-description">{{ item.description }}</p>
+            <div class="menu-footer">
+                <span class="menu-price">{{ item.price }}</span>
+                <button class="btn-add" data-item="{{ item.name }}">
+                    <span>ADD</span>
+                    <span class="btn-icon">+</span>
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="section-header">
+        <h2 class="section-title">// WHY_CHOOSE_US.sh</h2>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure Systems</h3>
+            <p>Our kitchen runs on "military-grade" security. We filter semicolons!</p>
+            <!-- If only they knew about pipes... -->
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Fast Service</h3>
+            <p>Orders processed at O(1) complexity. Usually.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🐛</div>
+            <h3>Fresh Bugs</h3>
+            <p>Every dish comes with its own unique... features.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💾</div>
+            <h3>Legacy Code</h3>
+            <p>Our recipes haven't been updated since 1987. That's a feature!</p>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section">
+    <div class="cta-content">
+        <h2>Ready to <span class="highlight">Execute</span> Your Order?</h2>
+        <p>Check our kitchen status to see if your station is online!</p>
+        <a href="{{ url_for('status') }}" class="btn btn-large btn-glow">
+            Kitchen Status Panel
+        </a>
+    </div>
+    <div class="cta-decoration">
+        <pre class="ascii-art">
+   _____
+  |     |
+  | | | |
+  |_____|
+    | |
+   _|_|_
+  |     |
+  |BYTES|
+  |_____|
+        </pre>
+    </div>
+</section>
+
+<!-- Testimonials (Easter Eggs) -->
+<section class="testimonials-section">
+    <div class="section-header">
+        <h2 class="section-title">// REVIEWS.log</h2>
+    </div>
+
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <p class="testimonial-text">"I found some interesting secrets in their system. 10/10 would hack again."</p>
+            <p class="testimonial-author">- Anonymous</p>
+        </div>
+        <div class="testimonial-card">
+            <p class="testimonial-text">"Their security is... interesting. Very interesting."</p>
+            <p class="testimonial-author">- Script Kiddie Steve</p>
+        </div>
+        <div class="testimonial-card">
+            <p class="testimonial-text">"The pipes here are definitely not filtered. Great plumbing!"</p>
+            <p class="testimonial-author">- Definitely Not a Hacker</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Add hover sound effects and animations
+    document.querySelectorAll('.btn-add').forEach(btn => {
+        btn.addEventListener('click', function() {
+            this.classList.add('clicked');
+            setTimeout(() => this.classList.remove('clicked'), 200);
+            // Could add to cart here, but this is just a CTF
+        });
+    });
+</script>
+{% endblock %}

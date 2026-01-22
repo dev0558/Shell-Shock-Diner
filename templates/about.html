@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}Byte's Diner - About Us{% endblock %}
+
+{% block content %}
+<!--
+    🕵️ CTF Hint Zone 🕵️
+
+    1. The owner is "Bobby Tables" - a reference to SQL injection
+       But this challenge is about COMMAND injection, not SQL!
+
+    2. "All sensitive data is stored safely in /opt"
+       Hint: Check /opt/secret/evidence.txt
+
+    3. "The Greasy Spoons" gang - they're not very good at security
+
+    4. The security team only blocks semicolons
+       Try: | (pipe), || (OR), && (AND), $(), ``
+
+    Happy hacking!
+-->
+
+<section class="about-section">
+    <div class="section-header">
+        <h1 class="page-title glitch" data-text="// ABOUT_US.md">// ABOUT_US.md</h1>
+        <p class="section-subtitle">The story behind the most legendary diner in cyberspace</p>
+    </div>
+
+    <!-- Origin Story -->
+    <div class="about-content">
+        <div class="story-section">
+            <div class="story-image">
+                <div class="retro-frame">
+                    <div class="pixel-art-diner">
+                        <pre class="ascii-art">
+    ╔═══════════════════════════════╗
+    ║   ____  _  _ _____ ___  ___   ║
+    ║  | __ )| || |_   _| __/ __|   ║
+    ║  |  _ \| || |_| | | _\\__ \   ║
+    ║  |____/ \__, /_|_| |___|___/  ║
+    ║         |___/                 ║
+    ║        D I N E R              ║
+    ║     ═══════════════           ║
+    ║    🍔  Est. 1987  🍟          ║
+    ╚═══════════════════════════════╝
+                        </pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-text">
+                <h2>Our Origin Story</h2>
+                <p>
+                    In the neon-lit streets of 1987, a brilliant (but ethically questionable) developer
+                    named <strong>Robert "Bobby" Tables</strong> had a vision: to create the ultimate
+                    fusion of fast food and fast code.
+                </p>
+                <p>
+                    After being "let go" from several major tech companies for his... creative approach
+                    to database queries, Bobby decided to channel his talents into something more
+                    delicious: <span class="highlight">Byte's Diner</span>.
+                </p>
+                <p>
+                    The diner quickly became a haven for hackers, coders, and anyone who appreciated
+                    a good stack overflow (the burger, not the error... usually).
+                </p>
+            </div>
+        </div>
+
+        <!-- Security Boast (Ironic) -->
+        <div class="security-section">
+            <div class="security-badge">
+                <span class="badge-icon">🔒</span>
+                <span class="badge-text">SECURED</span>
+            </div>
+            <h2>Industry-Leading Security</h2>
+            <p>
+                At Byte's Diner, we take security <em>very</em> seriously. Our systems are protected by
+                <strong>cutting-edge input validation</strong> technology.
+            </p>
+            <div class="security-features">
+                <div class="security-feature">
+                    <span class="feature-icon">✓</span>
+                    <span class="feature-text">Semicolon filtering (military-grade)</span>
+                </div>
+                <div class="security-feature">
+                    <span class="feature-icon">✓</span>
+                    <span class="feature-text">Error messages that don't reveal anything useful</span>
+                </div>
+                <div class="security-feature">
+                    <span class="feature-icon">✓</span>
+                    <span class="feature-text">All sensitive data stored safely in /opt</span>
+                </div>
+            </div>
+            <p class="security-disclaimer">
+                <small>*Security audit pending since 1987. We're sure it's fine.</small>
+            </p>
+        </div>
+
+        <!-- The Team -->
+        <div class="team-section">
+            <h2>// TEAM.json</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">👨‍💻</div>
+                    <h3>Bobby Tables</h3>
+                    <p class="team-role">Founder & CEO</p>
+                    <p class="team-bio">"I named my son Robert'); DROP TABLE Students;-- and he turned out fine."</p>
+                    <p class="team-quote">
+                        <em>"Why use one security filter when none will do?"</em>
+                    </p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-avatar">👩‍🍳</div>
+                    <h3>Shell Shock Sally</h3>
+                    <p class="team-role">Head Chef</p>
+                    <p class="team-bio">Former sysadmin who discovered her true calling: making burgers that are as unstable as production servers.</p>
+                    <p class="team-quote">
+                        <em>"Every dish I make executes flawlessly... eventually."</em>
+                    </p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-avatar">🕵️</div>
+                    <h3>Pipe Dream Pete</h3>
+                    <p class="team-role">Security Consultant</p>
+                    <p class="team-bio">Pete suggested we filter pipes. We laughed. He quit. We're still laughing.</p>
+                    <p class="team-quote">
+                        <em>"They never listen until it's too late."</em>
+                    </p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-avatar">🤖</div>
+                    <h3>Kernel Panic Kevin</h3>
+                    <p class="team-role">IT Manager</p>
+                    <p class="team-bio">Handles all technical issues by turning things off and on again. It works 60% of the time, every time.</p>
+                    <p class="team-quote">
+                        <em>"Have you tried not hacking our system?"</em>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Greasy Spoons Gang -->
+        <div class="gang-section">
+            <h2>🥄 The Greasy Spoons</h2>
+            <div class="gang-content">
+                <p>
+                    Rumor has it that Byte's Diner is actually a front for a notorious cybercriminal
+                    gang known as <strong>"The Greasy Spoons"</strong>.
+                </p>
+                <p>
+                    These allegations are, of course, completely unfounded. We are simply a legitimate
+                    business that happens to have:
+                </p>
+                <ul class="gang-list">
+                    <li>🔌 Unusually high bandwidth usage</li>
+                    <li>💾 A suspicious amount of server equipment in the basement</li>
+                    <li>🌐 Customers who only pay in cryptocurrency</li>
+                    <li>📁 A folder at /opt that definitely doesn't contain anything interesting</li>
+                </ul>
+                <p class="gang-disclaimer">
+                    <strong>Note:</strong> Any evidence of criminal activity stored on our systems
+                    is purely coincidental and definitely not located in any /opt/secret directories.
+                </p>
+            </div>
+        </div>
+
+        <!-- Fun Facts -->
+        <div class="facts-section">
+            <h2>// FUN_FACTS.txt</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <span class="fact-number">1987</span>
+                    <span class="fact-label">Year Founded</span>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-number">∞</span>
+                    <span class="fact-label">Buffer Overflows Served</span>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-number">1</span>
+                    <span class="fact-label">Security Filters (semicolon)</span>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-number">0</span>
+                    <span class="fact-label">Successful Security Audits</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden Hint Section -->
+        <div class="hint-section" style="display: none;">
+            <!--
+            FINAL HINT FOR STUCK PLAYERS:
+
+            The vulnerability is in /status
+            The flag is in /opt/secret/evidence.txt
+
+            Try this payload: grill | cat /opt/secret/evidence.txt
+
+            Don't give up!
+            -->
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <h2>// CONTACT.cfg</h2>
+    <div class="contact-grid">
+        <div class="contact-card">
+            <h3>📍 Location</h3>
+            <p>127.0.0.1:80</p>
+            <p>Localhost, Cyberspace</p>
+        </div>
+        <div class="contact-card">
+            <h3>📧 Email</h3>
+            <p>bobby.tables@localhost</p>
+            <p>admin@127.0.0.1</p>
+        </div>
+        <div class="contact-card">
+            <h3>📞 Phone</h3>
+            <p>1-800-EXPLOIT</p>
+            <p>Extension: 1337</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

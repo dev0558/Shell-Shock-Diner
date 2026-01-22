@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Byte's Diner - Order{% endblock %}
+
+{% block content %}
+<!--
+    RED HERRING ALERT!
+    This page is NOT vulnerable. It's designed to waste the attacker's time.
+    The real vulnerability is in /status - the kitchen status checker.
+    Nice try though, keep looking!
+
+    "The best security is making attackers think they found something." - Bobby Tables
+-->
+
+<section class="order-section">
+    <div class="section-header">
+        <h1 class="page-title glitch" data-text="// ORDER.exe">// ORDER.exe</h1>
+        <p class="section-subtitle">Place your order and prepare for buffer overflow levels of deliciousness</p>
+    </div>
+
+    <!-- Success Message -->
+    {% if message %}
+    <div class="alert alert-success">
+        <span class="alert-icon">✅</span>
+        <span class="alert-text">{{ message }}</span>
+    </div>
+    {% endif %}
+
+    <div class="order-container">
+        <!-- Order Form -->
+        <div class="order-form-container">
+            <h2 class="form-title">New Order</h2>
+            <form action="{{ url_for('order') }}" method="POST" class="order-form">
+                <div class="form-group">
+                    <label for="item" class="form-label">Select Item:</label>
+                    <select name="item" id="item" class="form-select" required>
+                        <option value="">-- Choose your byte --</option>
+                        {% for item in menu_items %}
+                        <option value="{{ item.name }}">{{ item.emoji }} {{ item.name }} - {{ item.price }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity" class="form-label">Quantity:</label>
+                    <input type="number" name="quantity" id="quantity" class="form-input"
+                           min="1" max="99" value="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="name" class="form-label">Your Name:</label>
+                    <input type="text" name="name" id="name" class="form-input"
+                           placeholder="Enter your handle" maxlength="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="notes" class="form-label">Special Instructions:</label>
+                    <textarea name="notes" id="notes" class="form-textarea"
+                              placeholder="Any special requests? (This field is properly sanitized btw)"
+                              maxlength="200"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large btn-glow">
+                    <span class="btn-text">Execute Order</span>
+                    <span class="btn-icon">🍔</span>
+                </button>
+            </form>
+
+            <!-- Red Herring Hint -->
+            <div class="form-note">
+                <p>💡 <strong>Pro tip:</strong> All inputs are sanitized and validated server-side.</p>
+                <p class="small">We use parameterized queries and proper escaping. Try harder elsewhere!</p>
+            </div>
+        </div>
+
+        <!-- Order Info Panel -->
+        <div class="order-info-panel">
+            <div class="info-card">
+                <h3>📋 Order Status</h3>
+                <div class="status-indicator online">
+                    <span class="status-dot"></span>
+                    <span>Kitchen Online</span>
+                </div>
+                <p class="info-text">Average wait: 0x1A minutes</p>
+            </div>
+
+            <div class="info-card">
+                <h3>🔧 System Info</h3>
+                <ul class="info-list">
+                    <li><span class="label">Server:</span> <span class="value">Apache/2.4.41</span></li>
+                    <li><span class="label">Backend:</span> <span class="value">Python/Flask</span></li>
+                    <li><span class="label">Database:</span> <span class="value">SQLite3</span></li>
+                    <li><span class="label">Security:</span> <span class="value highlight">Enabled*</span></li>
+                </ul>
+                <p class="footnote">*Some features may vary</p>
+            </div>
+
+            <div class="info-card tip-card">
+                <h3>💡 Hungry for More?</h3>
+                <p>Check our <a href="{{ url_for('status') }}">Kitchen Status</a> page to see real-time station availability!</p>
+                <p class="small">Our status checker pings each station directly. Very efficient!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Orders (Fake) -->
+<section class="recent-orders-section">
+    <h2 class="section-title">// RECENT_ORDERS.log</h2>
+    <div class="orders-table-container">
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Item</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#0x001</td>
+                    <td>Stack Overflow Burger</td>
+                    <td><span class="status-badge complete">Complete</span></td>
+                    <td>2 min ago</td>
+                </tr>
+                <tr>
+                    <td>#0x002</td>
+                    <td>Null Pointer Nuggets</td>
+                    <td><span class="status-badge cooking">Cooking</span></td>
+                    <td>5 min ago</td>
+                </tr>
+                <tr>
+                    <td>#0x003</td>
+                    <td>Buffer Overflow Shake</td>
+                    <td><span class="status-badge pending">Pending</span></td>
+                    <td>8 min ago</td>
+                </tr>
+                <tr>
+                    <td>#0xDEAD</td>
+                    <td>Segfault Sundae</td>
+                    <td><span class="status-badge error">SEGFAULT</span></td>
+                    <td>???</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

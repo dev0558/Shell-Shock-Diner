@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block title %}Byte's Diner - Kitchen Status{% endblock %}
+
+{% block content %}
+<!--
+    ██╗  ██╗███████╗██████╗ ███████╗    ██████╗ ███████╗
+    ██║  ██║██╔════╝██╔══██╗██╔════╝    ██╔══██╗██╔════╝
+    ███████║█████╗  ██████╔╝█████╗      ██████╔╝█████╗
+    ██╔══██║██╔══╝  ██╔══██╗██╔══╝      ██╔══██╗██╔══╝
+    ██║  ██║███████╗██║  ██║███████╗    ██████╔╝███████╗
+    ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝    ╚═════╝ ╚══════╝
+
+    DRAGONS BE HERE! This page contains the vulnerable endpoint.
+
+    The ping command is executed directly with user input.
+    Only semicolons are filtered. Try:
+    - Pipes: |
+    - OR operator: ||
+    - AND operator: &&
+    - Command substitution: $()
+    - Backticks: ``
+
+    Flag is at: /opt/secret/evidence.txt
+    Good luck, hacker!
+-->
+
+<section class="status-section">
+    <div class="section-header">
+        <h1 class="page-title glitch" data-text="// KITCHEN_STATUS.sh">// KITCHEN_STATUS.sh</h1>
+        <p class="section-subtitle">Monitor our kitchen stations in real-time</p>
+    </div>
+
+    <div class="status-container">
+        <!-- Status Form -->
+        <div class="status-form-container">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <span class="terminal-btn red"></span>
+                    <span class="terminal-btn yellow"></span>
+                    <span class="terminal-btn green"></span>
+                </div>
+                <span class="terminal-title">kitchen_monitor.sh</span>
+            </div>
+
+            <div class="terminal-body">
+                <form action="{{ url_for('status') }}" method="POST" class="status-form">
+                    <div class="form-group">
+                        <label for="station" class="terminal-label">
+                            <span class="prompt">root@kitchen:~$</span> ping -c 1
+                        </label>
+                        <input type="text" name="station" id="station" class="terminal-input"
+                               placeholder="Enter station name..."
+                               value="{{ station_input }}"
+                               autocomplete="off"
+                               spellcheck="false">
+                    </div>
+
+                    <div class="station-hints">
+                        <p class="hint-label">Available stations:</p>
+                        <div class="station-buttons">
+                            {% for station in stations %}
+                            <button type="button" class="station-btn" data-station="{{ station }}">
+                                {{ station }}
+                            </button>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-terminal">
+                        <span class="btn-icon">&gt;</span>
+                        <span class="btn-text">Execute</span>
+                    </button>
+                </form>
+
+                <!-- Output Display -->
+                {% if output %}
+                <div class="terminal-output">
+                    <div class="output-header">
+                        <span class="output-label">// OUTPUT:</span>
+                        <span class="output-time">{{ "now"|string }}</span>
+                    </div>
+                    <pre class="output-content">{{ output }}</pre>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Status Info Panel -->
+        <div class="status-info-panel">
+            <div class="info-card">
+                <h3>🍳 Station Status</h3>
+                <ul class="station-list">
+                    <li class="station-item online">
+                        <span class="station-dot"></span>
+                        <span class="station-name">grill</span>
+                        <span class="station-status">ONLINE</span>
+                    </li>
+                    <li class="station-item online">
+                        <span class="station-dot"></span>
+                        <span class="station-name">fryer</span>
+                        <span class="station-status">ONLINE</span>
+                    </li>
+                    <li class="station-item online">
+                        <span class="station-dot"></span>
+                        <span class="station-name">prep</span>
+                        <span class="station-status">ONLINE</span>
+                    </li>
+                    <li class="station-item warning">
+                        <span class="station-dot"></span>
+                        <span class="station-name">dishwash</span>
+                        <span class="station-status">BUSY</span>
+                    </li>
+                    <li class="station-item offline">
+                        <span class="station-dot"></span>
+                        <span class="station-name">storage</span>
+                        <span class="station-status">OFFLINE</span>
+                    </li>
+                    <li class="station-item online">
+                        <span class="station-dot"></span>
+                        <span class="station-name">freezer</span>
+                        <span class="station-status">ONLINE</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="info-card security-card">
+                <h3>🔐 Security Status</h3>
+                <div class="security-status">
+                    <div class="security-item active">
+                        <span class="check">✓</span>
+                        <span>Semicolon filter</span>
+                    </div>
+                    <div class="security-item inactive">
+                        <span class="x">✗</span>
+                        <span>Pipe filter</span>
+                    </div>
+                    <div class="security-item inactive">
+                        <span class="x">✗</span>
+                        <span>Command substitution</span>
+                    </div>
+                    <div class="security-item inactive">
+                        <span class="x">✗</span>
+                        <span>Input sanitization</span>
+                    </div>
+                </div>
+                <p class="security-note">System secured by Bobby Tables™</p>
+            </div>
+
+            <div class="info-card help-card">
+                <h3>❓ Need Help?</h3>
+                <p>The status checker uses <code>ping</code> to verify station connectivity.</p>
+                <p class="small">Simply enter a station name and we'll check if it's responding!</p>
+                <p class="small muted">Example: <code>grill</code></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- System Logs (Fake - Easter Egg) -->
+<section class="logs-section">
+    <h2 class="section-title">// SYSTEM_LOGS.txt</h2>
+    <div class="logs-container">
+        <pre class="logs-content">
+[2024-01-15 10:23:45] INFO: Kitchen monitor initialized
+[2024-01-15 10:23:46] INFO: Security module loaded (semicolon filter v1.0)
+[2024-01-15 10:23:47] WARN: Pipe filter module not found, skipping...
+[2024-01-15 10:23:47] WARN: Command substitution filter disabled
+[2024-01-15 10:23:48] INFO: System ready
+[2024-01-15 11:45:22] DEBUG: User checked station 'grill' - OK
+[2024-01-15 12:30:15] ERROR: Unusual characters detected in input: ';'
+[2024-01-15 12:30:15] INFO: Attack blocked successfully!
+[2024-01-15 12:31:02] DEBUG: User checked station 'grill | id' - OK (???)
+[2024-01-15 12:31:02] WARN: Hmm, that output looks weird...
+[2024-01-15 14:00:00] INFO: All systems nominal
+[2024-01-15 14:00:01] TODO: Maybe implement more filters?
+[2024-01-15 14:00:02] INFO: Nah, semicolon filter is enough
+        </pre>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Station button quick-fill
+    document.querySelectorAll('.station-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.getElementById('station').value = this.dataset.station;
+            document.getElementById('station').focus();
+        });
+    });
+
+    // Auto-scroll output into view
+    const output = document.querySelector('.terminal-output');
+    if (output) {
+        output.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Terminal typing effect for placeholder
+    const input = document.getElementById('station');
+    const placeholders = ['grill', 'fryer', 'prep', 'grill | id', '$(whoami)'];
+    let placeholderIndex = 0;
+
+    // Cycle through hints (subtle hint about injection)
+    setInterval(() => {
+        if (document.activeElement !== input && !input.value) {
+            placeholderIndex = (placeholderIndex + 1) % placeholders.length;
+            input.placeholder = placeholders[placeholderIndex];
+        }
+    }, 3000);
+</script>
+{% endblock %}

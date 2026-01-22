@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Byte's Diner - The best burgers in cyberspace since 1987">
+    <title>{% block title %}Byte's Diner{% endblock %}</title>
+
+    <!--
+    ╔═══════════════════════════════════════════════════════════════╗
+    ║  BYTE'S DINER - Est. 1987                                     ║
+    ║  "Where every byte counts and every bug is a feature"         ║
+    ║                                                               ║
+    ║  Developer Note: Remember, our security is top-notch!         ║
+    ║  We filter ALL dangerous characters... well, most of them.    ║
+    ║  Semicolons are blocked, so we're basically unhackable.       ║
+    ║                                                               ║
+    ║  TODO: Maybe block pipes too? Nah, who uses pipes anymore...  ║
+    ╚═══════════════════════════════════════════════════════════════╝
+    -->
+
+    <!-- Google Fonts - Retro Gaming & Terminal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+    <!-- Favicon - Pixel Burger -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Scanline Overlay Effect -->
+    <div class="scanlines"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-logo">
+                <span class="neon-text">BYTE'S</span>
+                <span class="neon-text-alt">DINER</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Menu</a></li>
+                <li><a href="{{ url_for('order') }}" class="nav-link {% if request.endpoint == 'order' %}active{% endif %}">Order</a></li>
+                <li><a href="{{ url_for('status') }}" class="nav-link {% if request.endpoint == 'status' %}active{% endif %}">Kitchen Status</a></li>
+                <li><a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">About</a></li>
+            </ul>
+            <button class="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}
+        {{ content|safe if content else '' }}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BYTE'S DINER</h3>
+                <p>"Where every byte counts"</p>
+                <p class="footer-small">Est. 1987 | Cyberspace, USA</p>
+            </div>
+            <div class="footer-section">
+                <h3>HOURS</h3>
+                <p>Mon-Fri: 00:00 - 23:59</p>
+                <p>Sat-Sun: 24/7/365</p>
+                <p class="footer-small">We never sleep. Neither should you.</p>
+            </div>
+            <div class="footer-section">
+                <h3>CONTACT</h3>
+                <p>IP: 127.0.0.1</p>
+                <p>Port: 80</p>
+                <p class="footer-small">admin@localhost</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 1987-2024 Byte's Diner | Powered by <span class="glitch" data-text="The Greasy Spoons">The Greasy Spoons</span></p>
+            <!-- Hidden hint for CTF players -->
+            <!-- Hint: Bobby always said the best secrets are stored in /opt -->
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
